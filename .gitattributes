@@ -1,6 +1,7 @@
 # ==============================
 # Git LFS - Unity 项目
-# 代码和 .meta 不走 LFS，自动留在普通 Git
+# 二进制大资源走 LFS；Unity 可读的 YAML 资源留在普通 Git，
+# 以便在本地和代码托管平台进行逐行差异比较与三方合并。
 # ==============================
 
 # 图片
@@ -17,6 +18,7 @@
 *.hdr filter=lfs diff=lfs merge=lfs -text
 *.gif filter=lfs diff=lfs merge=lfs -text
 *.iff filter=lfs diff=lfs merge=lfs -text
+*.cubemap filter=lfs diff=lfs merge=lfs -text
 
 # 模型
 *.fbx filter=lfs diff=lfs merge=lfs -text
@@ -28,9 +30,6 @@
 *.max filter=lfs diff=lfs merge=lfs -text
 *.mb filter=lfs diff=lfs merge=lfs -text
 *.ma filter=lfs diff=lfs merge=lfs -text
-
-# 材质/贴图相关
-*.mat filter=lfs diff=lfs merge=lfs -text
 
 # 音频
 *.mp3 filter=lfs diff=lfs merge=lfs -text
@@ -54,22 +53,8 @@
 *.ttc filter=lfs diff=lfs merge=lfs -text
 *.dfont filter=lfs diff=lfs merge=lfs -text
 
-# 动画/控制器
-*.anim filter=lfs diff=lfs merge=lfs -text
-*.controller filter=lfs diff=lfs merge=lfs -text
-*.overrideController filter=lfs diff=lfs merge=lfs -text
-
-# 预制体/场景
-*.prefab filter=lfs diff=lfs merge=lfs -text
-*.unity filter=lfs diff=lfs merge=lfs -text
-
 # 资源包
 *.unitypackage filter=lfs diff=lfs merge=lfs -text
-*.asset filter=lfs diff=lfs merge=lfs -text
-
-# Shader
-*.shader filter=lfs diff=lfs merge=lfs -text
-*.shadervariants filter=lfs diff=lfs merge=lfs -text
 
 # 光照贴图
 *.lighting filter=lfs diff=lfs merge=lfs -text
@@ -84,17 +69,28 @@
 *.7z filter=lfs diff=lfs merge=lfs -text
 
 # ==============================
-# 以下文件强制按文本处理（不走 LFS）
+# 文本：代码、配置与 Unity YAML 序列化资源（不走 LFS）
 # ==============================
 *.cs text
-*.cs.meta text
 *.json text
-*.json.meta text
 *.xml text
-*.xml.meta text
 *.yaml text
 *.yml text
 *.asmdef text
-*.asmdef.meta text
 *.txt text
-*.txt.meta text
+*.meta text
+
+# Unity 在 ProjectSettings 中已启用 Force Text 序列化；这些资源可审查、可合并。
+*.anim text whitespace=-trailing-space
+*.controller text whitespace=-trailing-space
+*.overrideController text whitespace=-trailing-space
+*.prefab text whitespace=-trailing-space
+*.unity text whitespace=-trailing-space
+*.asset text whitespace=-trailing-space
+*.mat text whitespace=-trailing-space
+*.shader text whitespace=-trailing-space
+*.shadervariants text whitespace=-trailing-space
+*.cginc text
+*.compute text
+*.hlsl text
+*.raytrace text
